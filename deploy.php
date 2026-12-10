@@ -9,6 +9,13 @@ set('repository', 'git@github.com:agence-adeliom/si-2024.git');
 
 set('theme', 'adeliom');
 
+// Build des assets du thème et traductions, fournis par horizon-deployer-recipe et lancés
+// avant deploy:symlink : npm ci d'après package-lock.json, `npm run build`, envoi de
+// public/build dans la release, puis traductions du cœur, des extensions et de Gravity Forms
+// dans la langue du site.
+set('assets_build', true);
+set('language_update', true);
+
 // storage/logs est partagé pour conserver l'historique d'une release à l'autre.
 // Volontairement hors de web/ : dans le webroot, les logs seraient
 // téléchargeables en HTTP et un .htaccess serait ignoré par Nginx.
@@ -29,74 +36,6 @@ set('bin/composer', function () {
 
 // Hosts
 import('.inventory.yml');
-
-task('npm:install-and-build', function () {
-    $debug = false;
-
-    // Install, build assets and make a tar.gz to upload to server
-    info('Building theme assets locally and building a .tar.gz file...');
-    $buildFileName = sprintf('build_%s.tar.gz', date('Ymd_His'));
-
-    runLocally(
-        sprintf(
-            'cd web/app/themes/{{theme}} && npm install %s && npm run build %s && cd public/build && rm -rf %s %s && tar --exclude="%s" -czf ../%s . %s && mv ../%s .',
-            !$debug ? '> /dev/null 2>&1' : null,
-            !$debug ? '> /dev/null 2>&1' : null,
-            $buildFileName,
-            !$debug ? '> /dev/null 2>&1' : null,
-            $buildFileName,
-            $buildFileName,
-            !$debug ? '> /dev/null 2>&1' : null,
-            $buildFileName,
-        ),
-    );
-
-    // Create the build directory on the server
-    info('Creating build directory on server...');
-    run('cd {{release_path}}/web/app/themes/{{theme}}/public && mkdir build');
-
-    // Upload the tar.gz on the server
-    info('Uploading build .tar.gz to server...');
-    upload(sprintf('web/app/themes/{{theme}}/public/build/%s', $buildFileName), '{{release_path}}/web/app/themes/{{theme}}/public/build/');
-
-    // Extract the build on the server and remove the local tar.gz
-    info('Extracting build on server and cleaning up...');
-    run(sprintf('cd {{release_path}}/web/app/themes/{{theme}}/public/build && tar -xzvf %s && rm %s', $buildFileName, $buildFileName));
-    runLocally(sprintf('cd web/app/themes/{{theme}}/public/build && rm -rf %s', $buildFileName));
-});
-
-task('deploy:language', static function (): void {
-    info('Vérification de l’installation de WordPress en cours...');
-
-    within('{{release_or_current_path}}', function () {
-        if (!test('{{bin/wp}} core is-installed 2>/dev/null')) {
-            warning('WordPress n’est pas installé dans le répertoire actuel.');
-        } else {
-            $pluginTranslationsOutput = run('{{bin/wp}} plugin list --field=name --format=json');
-            info('Récupération des traductions des plugins...');
-
-            $pluginTranslations = json_decode($pluginTranslationsOutput, true);
-
-            foreach ($pluginTranslations as $plugin) {
-                if (!test("{{bin/wp}} language plugin is-installed $plugin fr_FR")) {
-                    run("{{bin/wp}} language plugin install $plugin fr_FR");
-                    info("Installation de la traduction pour le plugin $plugin");
-                } else {
-                    run("{{bin/wp}} language plugin update $plugin fr_FR");
-                    info("Mise à jour de la traduction pour le plugin $plugin");
-                }
-            }
-
-            if (!test("{{bin/wp}} language core is-installed $plugin fr_FR")) {
-                run('{{bin/wp}} language core install fr_FR');
-                info('Installation de la langue principale pour le core de WordPress');
-            } else {
-                run('{{bin/wp}} language core update fr_FR');
-                info('Mise à jour de la langue principale pour le core de WordPress');
-            }
-        }
-    });
-});
 
 // Task to reset the W3 Total Cache plugin
 task('reset:cache', static function (): void {
@@ -180,8 +119,6 @@ fail('acorn', function () {
 before('deploy:vendors', 'deploy:shared');
 after('deploy:update_code', 'deploy:vendors');
 after('deploy:vendors', 'install:theme');
-before('deploy:symlink', 'npm:install-and-build');
-after('npm:install-and-build', 'deploy:language');
 after('deploy:symlink', 'reset:cache');
 after('reset:cache', 'cache:icons');
 after('deploy:failed', 'deploy:unlock');
