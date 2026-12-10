@@ -4,7 +4,7 @@
                         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
                         "This file is @generated automatically"
             ],
-            "content-hash": "46d710607c863cc53bcc6fc3397e5457",
+            "content-hash": "31c87c9a60f162316e354a9d2aa87b06",
             "packages": [
                         {
                                     "name": "adeliom/env-indicator",
@@ -7724,16 +7724,16 @@
             "packages-dev": [
                         {
                                     "name": "agence-adeliom/horizon-deployer-recipe",
-                                    "version": "v1.8.0",
+                                    "version": "v1.14.0",
                                     "source": {
                                                 "type": "git",
                                                 "url": "https://github.com/agence-adeliom/horizon-deployer-recipe.git",
-                                                "reference": "62a936a847f0678abd8511b63bc17f74826391cd"
+                                                "reference": "5f25c96471ed500e0f982fa80cc3dde3b0c97929"
                                     },
                                     "dist": {
                                                 "type": "zip",
-                                                "url": "https://api.github.com/repos/agence-adeliom/horizon-deployer-recipe/zipball/62a936a847f0678abd8511b63bc17f74826391cd",
-                                                "reference": "62a936a847f0678abd8511b63bc17f74826391cd",
+                                                "url": "https://api.github.com/repos/agence-adeliom/horizon-deployer-recipe/zipball/5f25c96471ed500e0f982fa80cc3dde3b0c97929",
+                                                "reference": "5f25c96471ed500e0f982fa80cc3dde3b0c97929",
                                                 "shasum": ""
                                     },
                                     "require": {
@@ -7759,10 +7759,10 @@
                                                 "wordpress"
                                     ],
                                     "support": {
-                                                "source": "https://github.com/agence-adeliom/horizon-deployer-recipe/tree/v1.8.0",
+                                                "source": "https://github.com/agence-adeliom/horizon-deployer-recipe/tree/v1.14.0",
                                                 "issues": "https://github.com/agence-adeliom/horizon-deployer-recipe/issues"
                                     },
-                                    "time": "2026-10-28T13:41:35+00:00"
+                                    "time": "2026-12-10T10:33:03+00:00"
                         },
                         {
                                     "name": "deployer/deployer",
@@ -9080,5 +9080,5 @@
                         "php": ">=8.4"
             },
             "platform-dev": {},
-            "plugin-api-version": "2.6.0"
+            "plugin-api-version": "2.11.0"
 }
