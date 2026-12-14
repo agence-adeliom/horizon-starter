@@ -24,7 +24,7 @@
         "@tailwindcss/typography": "^0.5.14",
         "@tailwindcss/vite": "^4.1.11",
         "@types/node": "^24.2.0",
-        "laravel-vite-plugin": "^2.1.0",
+        "laravel-vite-plugin": "^3.2.1",
         "tailwindcss": "^4.1.11",
         "typescript": "^5.9.2",
         "vite": "^7.0.0"
