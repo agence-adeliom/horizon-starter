@@ -85,12 +85,12 @@
                                     "source": {
                                                 "type": "git",
                                                 "url": "https://github.com/agence-adeliom/horizon-blocks.git",
-                                                "reference": "55fd467ef63a78828e0cb9e0f5efcb21f97f9326"
+                                                "reference": "0bece712450574d5f4a051a34315d02ecbeee35f"
                                     },
                                     "dist": {
                                                 "type": "zip",
-                                                "url": "https://api.github.com/repos/agence-adeliom/horizon-blocks/zipball/55fd467ef63a78828e0cb9e0f5efcb21f97f9326",
-                                                "reference": "55fd467ef63a78828e0cb9e0f5efcb21f97f9326",
+                                                "url": "https://api.github.com/repos/agence-adeliom/horizon-blocks/zipball/0bece712450574d5f4a051a34315d02ecbeee35f",
+                                                "reference": "0bece712450574d5f4a051a34315d02ecbeee35f",
                                                 "shasum": ""
                                     },
                                     "require": {
@@ -117,7 +117,7 @@
                                                 "source": "https://github.com/agence-adeliom/horizon-blocks/tree/sage/11",
                                                 "issues": "https://github.com/agence-adeliom/horizon-blocks/issues"
                                     },
-                                    "time": "2026-10-26T09:55:27+00:00"
+                                    "time": "2026-12-14T17:13:52+00:00"
                         },
                         {
                                     "name": "agence-adeliom/horizon-posttypes",
