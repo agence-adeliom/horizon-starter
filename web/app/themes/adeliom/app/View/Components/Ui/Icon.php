@@ -19,8 +19,7 @@ class Icon extends Component
         $this->class ??= '';
 
         if (is_string($this->icon)) {
-            if (
-                str_starts_with($this->icon, 'far-') ||
+            if (str_starts_with($this->icon, 'far-') ||
                 str_starts_with($this->icon, 'fas-') ||
                 str_starts_with($this->icon, 'fab-') ||
                 str_starts_with($this->icon, 'fal-')

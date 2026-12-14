@@ -20,8 +20,7 @@ class Rating extends Component
         public ?string $class = '',
         public bool $showScore = false,
         public ?string $label = null,
-    )
-    {
+    ) {
         $this->score = max(0, min(5, $score));
         $this->showScore = $showScore;
     }
