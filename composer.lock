@@ -85,12 +85,12 @@
                                     "source": {
                                                 "type": "git",
                                                 "url": "https://github.com/agence-adeliom/horizon-blocks.git",
-                                                "reference": "094961ac9feb23543978d2affdb89347d0e9fc80"
+                                                "reference": "55fd467ef63a78828e0cb9e0f5efcb21f97f9326"
                                     },
                                     "dist": {
                                                 "type": "zip",
-                                                "url": "https://api.github.com/repos/agence-adeliom/horizon-blocks/zipball/094961ac9feb23543978d2affdb89347d0e9fc80",
-                                                "reference": "094961ac9feb23543978d2affdb89347d0e9fc80",
+                                                "url": "https://api.github.com/repos/agence-adeliom/horizon-blocks/zipball/55fd467ef63a78828e0cb9e0f5efcb21f97f9326",
+                                                "reference": "55fd467ef63a78828e0cb9e0f5efcb21f97f9326",
                                                 "shasum": ""
                                     },
                                     "require": {
@@ -117,7 +117,7 @@
                                                 "source": "https://github.com/agence-adeliom/horizon-blocks/tree/sage/11",
                                                 "issues": "https://github.com/agence-adeliom/horizon-blocks/issues"
                                     },
-                                    "time": "2026-06-04T15:29:59+00:00"
+                                    "time": "2026-10-26T09:55:27+00:00"
                         },
                         {
                                     "name": "agence-adeliom/horizon-posttypes",
@@ -125,12 +125,12 @@
                                     "source": {
                                                 "type": "git",
                                                 "url": "https://github.com/agence-adeliom/horizon-posttypes.git",
-                                                "reference": "b8c4fede5a0f48c0c48f06c28dc01b4a72def10c"
+                                                "reference": "4a34c67f0dc4df7ba32e82393e89b38bb0f3fc42"
                                     },
                                     "dist": {
                                                 "type": "zip",
-                                                "url": "https://api.github.com/repos/agence-adeliom/horizon-posttypes/zipball/b8c4fede5a0f48c0c48f06c28dc01b4a72def10c",
-                                                "reference": "b8c4fede5a0f48c0c48f06c28dc01b4a72def10c",
+                                                "url": "https://api.github.com/repos/agence-adeliom/horizon-posttypes/zipball/4a34c67f0dc4df7ba32e82393e89b38bb0f3fc42",
+                                                "reference": "4a34c67f0dc4df7ba32e82393e89b38bb0f3fc42",
                                                 "shasum": ""
                                     },
                                     "require": {
@@ -155,7 +155,7 @@
                                                 "source": "https://github.com/agence-adeliom/horizon-posttypes/tree/sage/11",
                                                 "issues": "https://github.com/agence-adeliom/horizon-posttypes/issues"
                                     },
-                                    "time": "2026-01-30T14:14:40+00:00"
+                                    "time": "2026-12-14T16:26:32+00:00"
                         },
                         {
                                     "name": "agence-adeliom/horizon-querybuilder",
@@ -163,12 +163,12 @@
                                     "source": {
                                                 "type": "git",
                                                 "url": "https://github.com/agence-adeliom/horizon-querybuilder.git",
-                                                "reference": "9fe6fe5fc92e12d47eb410191a4e5f35352d1344"
+                                                "reference": "e7e3be9a5b190a3f52c055e32c920ababd7d97a8"
                                     },
                                     "dist": {
                                                 "type": "zip",
-                                                "url": "https://api.github.com/repos/agence-adeliom/horizon-querybuilder/zipball/9fe6fe5fc92e12d47eb410191a4e5f35352d1344",
-                                                "reference": "9fe6fe5fc92e12d47eb410191a4e5f35352d1344",
+                                                "url": "https://api.github.com/repos/agence-adeliom/horizon-querybuilder/zipball/e7e3be9a5b190a3f52c055e32c920ababd7d97a8",
+                                                "reference": "e7e3be9a5b190a3f52c055e32c920ababd7d97a8",
                                                 "shasum": ""
                                     },
                                     "require": {
@@ -195,7 +195,7 @@
                                                 "source": "https://github.com/agence-adeliom/horizon-querybuilder/tree/main",
                                                 "issues": "https://github.com/agence-adeliom/horizon-querybuilder/issues"
                                     },
-                                    "time": "2026-03-06T12:32:38+00:00"
+                                    "time": "2026-12-14T16:26:15+00:00"
                         },
                         {
                                     "name": "agence-adeliom/horizon-tools",
@@ -203,17 +203,17 @@
                                     "source": {
                                                 "type": "git",
                                                 "url": "https://github.com/agence-adeliom/horizon-tools.git",
-                                                "reference": "f6b823f087b88b040c64a956aceacd2817bc5a8f"
+                                                "reference": "e14fc549fee766ccf810428fc3e07d57b680f6a0"
                                     },
                                     "dist": {
                                                 "type": "zip",
-                                                "url": "https://api.github.com/repos/agence-adeliom/horizon-tools/zipball/f6b823f087b88b040c64a956aceacd2817bc5a8f",
-                                                "reference": "f6b823f087b88b040c64a956aceacd2817bc5a8f",
+                                                "url": "https://api.github.com/repos/agence-adeliom/horizon-tools/zipball/e14fc549fee766ccf810428fc3e07d57b680f6a0",
+                                                "reference": "e14fc549fee766ccf810428fc3e07d57b680f6a0",
                                                 "shasum": ""
                                     },
                                     "require": {
                                                 "agence-adeliom/horizon-querybuilder": "dev-main",
-                                                "enshrined/svg-sanitize": "^0.22.0",
+                                                "enshrined/svg-sanitize": "^0.22.0 || ^1.0",
                                                 "league/color-extractor": "^0.4.0",
                                                 "livewire/livewire": "^3.5",
                                                 "php": ">=8.2",
@@ -241,7 +241,7 @@
                                                 "source": "https://github.com/agence-adeliom/horizon-tools/tree/sage/11",
                                                 "issues": "https://github.com/agence-adeliom/horizon-tools/issues"
                                     },
-                                    "time": "2026-06-09T13:31:58+00:00"
+                                    "time": "2026-12-14T16:26:24+00:00"
                         },
                         {
                                     "name": "blade-ui-kit/blade-icons",
