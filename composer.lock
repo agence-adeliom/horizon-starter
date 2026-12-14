@@ -203,12 +203,12 @@
                                     "source": {
                                                 "type": "git",
                                                 "url": "https://github.com/agence-adeliom/horizon-tools.git",
-                                                "reference": "e14fc549fee766ccf810428fc3e07d57b680f6a0"
+                                                "reference": "0b459521c1a2dc38ab71ad3545694f07f2e6abe1"
                                     },
                                     "dist": {
                                                 "type": "zip",
-                                                "url": "https://api.github.com/repos/agence-adeliom/horizon-tools/zipball/e14fc549fee766ccf810428fc3e07d57b680f6a0",
-                                                "reference": "e14fc549fee766ccf810428fc3e07d57b680f6a0",
+                                                "url": "https://api.github.com/repos/agence-adeliom/horizon-tools/zipball/0b459521c1a2dc38ab71ad3545694f07f2e6abe1",
+                                                "reference": "0b459521c1a2dc38ab71ad3545694f07f2e6abe1",
                                                 "shasum": ""
                                     },
                                     "require": {
@@ -241,7 +241,7 @@
                                                 "source": "https://github.com/agence-adeliom/horizon-tools/tree/sage/11",
                                                 "issues": "https://github.com/agence-adeliom/horizon-tools/issues"
                                     },
-                                    "time": "2026-12-14T16:26:24+00:00"
+                                    "time": "2026-12-14T17:10:15+00:00"
                         },
                         {
                                     "name": "blade-ui-kit/blade-icons",
