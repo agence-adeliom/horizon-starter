@@ -1,0 +1,67 @@
+name: Tests
+
+# Contrôles rapides du starter, sans base de données ni composer install : les extensions sous licence
+# (ACF Pro, Gravity Forms) demandent des identifiants que la CI n'a pas.
+
+on:
+  push:
+    branches: [sage/11]
+  pull_request:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php:
+    name: PHP
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2, phpcs:3
+
+      - name: Syntaxe
+        run: |
+          status=0
+          while IFS= read -r file; do
+            php -l "$file" > /dev/null || status=1
+          done < <(git ls-files '*.php')
+          exit $status
+
+      - name: Composer
+        run: |
+          composer validate --no-check-publish
+          composer validate --no-check-publish --working-dir=web/app/themes/adeliom
+
+      # Règles de phpcs.xml (PSR-2), sur les fichiers du projet seulement.
+      - name: PHP_CodeSniffer
+        run: phpcs -q
+
+  build:
+    name: Build du thème
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web/app/themes/adeliom
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/app/themes/adeliom/package-lock.json
+
+      - name: Dépendances
+        run: npm ci --no-audit --no-fund
+
+      # Sans vendor, Tailwind ignore les vues d'horizon-blocks : le build vérifie seulement que le thème compile.
+      - name: Build
+        run: npm run build
