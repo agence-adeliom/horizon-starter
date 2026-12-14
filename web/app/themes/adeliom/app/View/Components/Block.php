@@ -97,8 +97,7 @@ class Block extends Component
             } elseif ($bgType === self::BACKGROUND_TYPES['color']) {
                 $this->background = 'none';
                 $this->backgroundClass = $this->fields[LayoutField::FIELD_BG_GROUP][LayoutField::FIELD_BG_COLOR];
-            } elseif (
-                $bgType === self::BACKGROUND_TYPES['image'] &&
+            } elseif ($bgType === self::BACKGROUND_TYPES['image'] &&
                 isset($this->fields[LayoutField::FIELD_BG_GROUP][LayoutField::FIELD_BG_IMAGE])
             ) {
                 $this->background = 'none';

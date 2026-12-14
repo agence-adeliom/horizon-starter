@@ -30,7 +30,7 @@ class SeoHook extends AbstractHook
     }
 
     /**
-     * Breadcrumb as an ordered list: nav > ol > li 
+     * Breadcrumb as an ordered list: nav > ol > li
      */
     public static function rmBreadcrumbHtml($html, $crumbs, $class): string
     {

@@ -26,7 +26,7 @@ class ContentHook extends AbstractHook
     }
 
     /**
-     * Signale aux lecteurs d'écran les liens qui s'ouvrent dans un nouvel onglet 
+     * Signale aux lecteurs d'écran les liens qui s'ouvrent dans un nouvel onglet
      */
     public function addNewTabMention(mixed $content): mixed
     {

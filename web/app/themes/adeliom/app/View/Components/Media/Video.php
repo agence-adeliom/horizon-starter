@@ -31,8 +31,7 @@ class Video extends Component
         public ?string $title = null,
         public ?string $transcript = null,
         public bool   $loop = false,
-    )
-    {
+    ) {
         $this->unsupportedMessage = __('Votre navigateur ne supporte pas la balise vidéo.', 'sage');
         $this->handleData();
     }

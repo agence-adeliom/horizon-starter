@@ -12,6 +12,17 @@
   <exclude-pattern>web/wp</exclude-pattern>
   <exclude-pattern>web/app/themes/twentytwentyfour/</exclude-pattern>
   <exclude-pattern>vendor/</exclude-pattern>
+  <exclude-pattern>node_modules/</exclude-pattern>
+
+  <!-- Extensions installées par Composer, fichiers générés par WordPress et build du thème -->
+  <exclude-pattern>.ddev/</exclude-pattern>
+  <exclude-pattern>web/app/plugins/</exclude-pattern>
+  <exclude-pattern>web/app/mu-plugins/*/</exclude-pattern>
+  <exclude-pattern>web/app/languages/</exclude-pattern>
+  <exclude-pattern>web/app/uploads/</exclude-pattern>
+  <exclude-pattern>web/app/cache/</exclude-pattern>
+  <exclude-pattern>web/app/themes/adeliom/public/</exclude-pattern>
+  <exclude-pattern>web/app/themes/adeliom/storage/</exclude-pattern>
 
   <!-- Show colors in console -->
   <arg value="-colors"/>

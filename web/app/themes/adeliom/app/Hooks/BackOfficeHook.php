@@ -54,6 +54,5 @@ class BackOfficeHook extends AbstractHook
             $this,
             'allowPrivacyPagetoEditor',
         ], 1, 4);
-
     }
 }
